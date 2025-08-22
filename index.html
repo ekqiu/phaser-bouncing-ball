@@ -2,25 +2,71 @@
 <html>
 
 <head>
-    <title>Phaser Game</title>
+    <title>Bounce Blitz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+    @font-face {
+    font-family: 'Press Start 2P';
+    src: url('https://fonts.gstatic.com/s/pressstart2p/v12/e3t4euO8KNyFQQ0PJu1qqp5eCwI.woff2') format('woff2');
+    }
+    body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #000;
+    }
+    h2 {
+        font-family: 'Press Start 2P', monospace;
+        color: #ffff00;
+        font-size: 2rem;
+        text-shadow: 2px 2px 0 #222, 4px 4px 0 #ff00ff;
+        margin-top: 32px;
+        margin-bottom: 16px;
+        letter-spacing: 2px;
+    }
+    .game-container {
+        width: 800px;
+        height: 600px;
+        border: 4px solid #ffff00;
+        box-shadow: 0 0 24px #ff00ff, 0 0 0 8px #222 inset;
+        background: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        margin-top: 32px; /* Add margin to prevent top text from being cut off */
+    }
+    canvas {
+        display: block;
+        margin: 0 auto;
+    }
+    </style>
     <script src="phaser.min.js"></script>
     <script src="script.js"></script>
-    <style>
-        body {
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: #333;
-        }
-    </style>
 </head>
 
 <body>
-    <h2>Bouncing Ball!</h2>
-    <div></div>
+    <h2>Bounce Blitz</h2>
+    <div class="game-container"></div>
 </body>
+
+<script>
+// Move the Phaser canvas into the .game-container as soon as it appears
+const container = document.querySelector('.game-container');
+const moveCanvas = () => {
+    const canvas = document.querySelector('canvas');
+    if (container && canvas && canvas.parentNode !== container) {
+        container.appendChild(canvas);
+    }
+};
+// Observe DOM changes to catch when Phaser creates the canvas
+const observer = new MutationObserver(moveCanvas);
+observer.observe(document.body, { childList: true, subtree: true });
+// Also try to move immediately in case canvas is already there
+moveCanvas();
+</script>
 
 </html>
